@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot dog or Not Hot dog?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f3 50%, #fff0f8 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '🌭 🎀 ✨ 💕 🌭 🎀 ✨ 💕 🌭 🎀 ✨ 💕';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 24px;
+            opacity: 0.6;
+        }
+
+        body::after {
+            content: '💕 ✨ 🎀 🌭 💕 ✨ 🎀 🌭 💕 ✨ 🎀 🌭';
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 24px;
+            opacity: 0.6;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            margin: 60px auto 0;
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.2);
+            border: 4px solid #ffb3d9;
+            position: relative;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.5; transform: scale(1.2) rotate(180deg); }
+        }
+
+        .sparkle1 { top: -10px; left: 20px; animation-delay: 0s; }
+        .sparkle2 { top: -10px; right: 20px; animation-delay: 0.5s; }
+        .sparkle3 { bottom: -10px; left: 40px; animation-delay: 1s; }
+        .sparkle4 { bottom: -10px; right: 40px; animation-delay: 1.5s; }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .emoji {
+            font-size: 70px;
+            margin-bottom: 10px;
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .subtitle {
+            color: #ff8dc7;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .upload-area {
+            border: 3px dashed #ffb3d9;
+            border-radius: 20px;
+            padding: 40px 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #fff5fb 0%, #fffafd 100%);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .upload-area:hover {
+            border-color: #ff69b4;
+            background: linear-gradient(135deg, #ffebf7 0%, #fff0fa 100%);
+            transform: scale(1.02);
+        }
+
+        .upload-area.dragover {
+            border-color: #ff1493;
+            background: linear-gradient(135deg, #ffe0f0 0%, #ffe5f5 100%);
+            transform: scale(1.05);
+        }
+
+        .upload-icon {
+            font-size: 50px;
+            margin-bottom: 12px;
+        }
+
+        .upload-text {
+            color: #ff69b4;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .upload-hint {
+            color: #ffb3d9;
+            font-size: 14px;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            color: #ff1493;
+            font-size: 14px;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: linear-gradient(135deg, #ffc0cb 0%, #ffb3d9 100%);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .hearts {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+
+        #resultArea {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff5fb 0%, #fffafd 100%);
+            border-radius: 20px;
+            border: 2px solid #ffb3d9;
+        }
+
+        #resultArea h2 {
+            color: #ff69b4;
+            font-size: 24px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        #resultText {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            text-align: center;
+            font-size: 24px;
+            color: #333;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', sans-serif;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        .hotdog-yes {
+            color: #ff69b4;
+            font-size: 32px;
+        }
+        
+        .hotdog-no {
+            color: #999;
+            font-size: 28px;
+        }
+        
+        .confidence {
+            font-size: 18px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sparkle sparkle1">✨</div>
+        <div class="sparkle sparkle2">✨</div>
+        <div class="sparkle sparkle3">💫</div>
+        <div class="sparkle sparkle4">💫</div>
+        
+        <div class="header">
+            <div class="emoji">🌭</div>
+            <h1>Hot dog or Not Hot dog?</h1>
+            <p class="subtitle">✿ Envie uma foto fofa ✿</p>
+        </div>
+
+        <form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" id="uploadForm">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📸✨</div>
+                <div class="upload-text">Clique aqui!</div>
+                <div class="upload-hint">ou arraste sua imagem ♡</div>
+                <input type="file" name="file1" id="fileInput" accept="image/*">
+                <div class="file-name" id="fileName"></div>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                ♡ Descobrir ♡
+            </button>
+        </form>
+
+        <div class="hearts">💕 💖 💕</div>
+        
+        <!-- Área de resultado -->
+        <div id="resultArea" style="display: none;">
+            <h2>Resultado:</h2>
+            <pre id="resultText"></pre>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileName = document.getElementById('fileName');
+        const submitBtn = document.getElementById('submitBtn');
+        const form = document.getElementById('uploadForm');
+
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                fileName.textContent = '💝 ' + e.target.files[0].name;
+                submitBtn.disabled = false;
+            }
+        });
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, () => {
+                uploadArea.classList.add('dragover');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, () => {
+                uploadArea.classList.remove('dragover');
+            });
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            if (files.length > 0) {
+                fileInput.files = files;
+                fileName.textContent = '💝 ' + files[0].name;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Intercepta o submit do form
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(form);
+            const resultArea = document.getElementById('resultArea');
+            const resultText = document.getElementById('resultText');
+            
+            try {
+                submitBtn.disabled = true;
+                submitBtn.textContent = '♡ Analisando... ♡';
+                resultArea.style.display = 'none';
+                
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                // Mostra o resultado bonitinho
+                if (data.error) {
+                    resultText.innerHTML = `<div style="color: #ff1493;">❌ Erro: ${data.error}</div>`;
+                } else if (data.message) {
+                    const emoji = data.is_hotdog ? '🌭' : '🚫';
+                    const colorClass = data.is_hotdog ? 'hotdog-yes' : 'hotdog-no';
+                    resultText.innerHTML = `
+                        <div class="${colorClass}">${emoji}<br>${data.message}</div>
+                        <div class="confidence">Confiança: ${data.confidence}</div>
+                    `;
+                } else {
+                    resultText.textContent = JSON.stringify(data, null, 2);
+                }
+                
+                resultArea.style.display = 'block';
+                
+                submitBtn.disabled = false;
+                submitBtn.textContent = '♡ Descobrir ♡';
+                
+            } catch (error) {
+                alert('Erro ao enviar imagem: ' + error.message);
+                submitBtn.disabled = false;
+                submitBtn.textContent = '♡ Descobrir ♡';
+            }
+        });
+    </script>
+</body>
+</html>
